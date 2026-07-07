@@ -13,12 +13,10 @@ function Form({ addOrUpdateItem, itemToEdit }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Validamos que no esté vacío ni tenga solo espacios
     if (inputValue.trim()) {
       addOrUpdateItem(inputValue);
       setInputValue("");
     } else {
-      // Mostrar aviso al usuario si intenta enviar un campo vacío
       alert("Por favor, ingresa un texto válido. No se permiten elementos vacíos.");
     }
   };
