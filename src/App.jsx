@@ -8,8 +8,7 @@ function App() {
   const [itemToEdit, setItemToEdit] = useState(null);
 
   useEffect(() => {
-    const storedItems =
-      JSON.parse(localStorage.getItem('items')) || [];
+    const storedItems = JSON.parse(localStorage.getItem('items')) || [];
     setItems(storedItems);
   }, []);
 
@@ -19,8 +18,7 @@ function App() {
 
   const addOrUpdateItem = (value) => {
     if (itemToEdit) {
-      setItems(items.map(item => item.id ===
-        itemToEdit.id ? { ...item, value } : item));
+      setItems(items.map(item => item.id === itemToEdit.id ? { ...item, value } : item));
       setItemToEdit(null);
     } else {
       setItems([...items, { id: Date.now(), value }]);
@@ -28,7 +26,11 @@ function App() {
   };
 
   const deleteItem = (id) => {
-    setItems(items.filter(item => item.id !== id));
+    // Pedir confirmación antes de borrar el elemento
+    const seguro = window.confirm("¿Estás seguro de que deseas eliminar este elemento?");
+    if (seguro) {
+      setItems(items.filter(item => item.id !== id));
+    }
   };
 
   const editItem = (item) => {
@@ -38,11 +40,21 @@ function App() {
   return (
     <div className="App">
       <h1>CRUD con LocalStorage</h1>
+      
+      {/* Contador: muestra la cantidad total de elementos de la lista */}
+      <p className="item-counter" style={{ textAlign: 'center', color: '#718096', marginBottom: '20px', fontWeight: '500' }}>
+        Total de elementos: {items.length}
+      </p>
+
       <Form
         addOrUpdateItem={addOrUpdateItem}
-        itemToEdit={itemToEdit} />
-      <List items={items}
-        deleteItem={deleteItem} editItem={editItem} />
+        itemToEdit={itemToEdit} 
+      />
+      <List 
+        items={items}
+        deleteItem={deleteItem} 
+        editItem={editItem} 
+      />
     </div>
   );
 }
